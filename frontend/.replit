@@ -1,0 +1,52 @@
+modules = ["java", "java-17"]
+
+[nix]
+channel = "stable-24_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Java Job Portal"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "java_application"
+
+[[workflows.workflow]]
+name = "Java Job Portal"
+author = "agent"
+
+[workflows.workflow.metadata]
+agentRequireRestartOnSave = false
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd src && javac -cp .:mysql-connector-java-8.0.28.jar main/java/com/jobportal/Main.java && java -cp .:mysql-connector-java-8.0.28.jar main.java.com.jobportal.Main"
+waitForPort = 5000
+
+[[workflows.workflow]]
+name = "java_application"
+author = "agent"
+
+[workflows.workflow.metadata]
+agentRequireRestartOnSave = false
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "java -cp .:mysql-connector-java-8.0.28.jar com.jobportal.Main"
+
+[deployment]
+run = ["sh", "-c", "cd src && javac -cp .:mysql-connector-java-8.0.28.jar main/java/com/jobportal/Main.java && java -cp .:mysql-connector-java-8.0.28.jar main.java.com.jobportal.Main"]
