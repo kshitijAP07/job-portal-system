@@ -1,0 +1,24 @@
+# Java
+target/
+*.class
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Env / secrets
+.env
+
+# Maven wrapper
+.mvn/wrapper/maven-wrapper.jar
